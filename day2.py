@@ -1,22 +1,22 @@
 pattern = "roygbv"
-program = "obbvb"
 
-marker = "r"
-total_distance = 0
-for letter in program:
-    current_pos = pattern.index(marker)
-    next_pos = pattern.index(letter)
+def distance(a, b):
+    d = (pattern.index(b) - pattern.index(a)) % 6
+    return d or 6 # return 6 if d == 0
 
-    if next_pos > current_pos:
-        distance_travelled = next_pos - current_pos
-    elif next_pos == current_pos:
-        distance_travelled = 6
-    elif next_pos < current_pos:
-        distance_travelled = 6 - (current_pos - next_pos)
+def distance_counter(program):
+    counts = {}
+    for c in program:
+        counts[c] = counts.get(c, 0) + 1
 
-    marker = letter
-    print(distance_travelled)
-    total_distance += distance_travelled
+    marker = "r"
+    total = 0
+    for _ in range(len(program)):
+        best = max([c for c in counts if counts[c] > 0], key=lambda c: distance(marker, c))
+        total += distance(marker, best)
+        counts.get(best) -= 1
+        marker = best
+    return total
 
-print(total_distance)
-    
+program = "vrvbvg"
+print(distance_counter(program))
